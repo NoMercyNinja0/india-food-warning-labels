@@ -4,7 +4,9 @@ In November 2026, India's Supreme Court told the food regulator to put separate 
 
 This project takes real data on 3,216 packaged foods and drinks sold in India and checks what would happen with the limits the UK and Chile already use.
 
-![A shelf of 100 packs, 74 of them with red warning signs, next to sliders for the limits](charts/0_page.png)
+**[Open the interactive page](https://nomercyninja0.github.io/india-food-warning-labels/)** to move the limits yourself and look up a product.
+
+[![A shelf of 100 packs, 74 of them with red warning signs, next to sliders for the limits](charts/0_page.png)](https://nomercyninja0.github.io/india-food-warning-labels/)
 
 ## What it found
 
@@ -40,7 +42,7 @@ pip install -r requirements.txt
 jupyter notebook analysis.ipynb
 ```
 
-It runs in about a minute, and the data is already here. To fetch fresh data instead, run `python get_data.py` (it reads a 1.6 GB file).
+It runs in about a minute, and the data is already here. You can also [run it in Google Colab](https://colab.research.google.com/github/NoMercyNinja0/india-food-warning-labels/blob/main/analysis.ipynb), with nothing to install. To fetch fresh data instead, run `python get_data.py` (it reads a 1.6 GB file).
 
 | File | What it does |
 |---|---|
@@ -49,7 +51,7 @@ It runs in about a minute, and the data is already here. To fetch fresh data ins
 | `food_types.py` | Sorts products into types such as "Biscuits & cookies" |
 | `plots.py` | Draws the charts |
 | `data/` | The data, explained in its own README |
-| `docs/` | The interactive page |
+| `docs/` | The [interactive page](https://nomercyninja0.github.io/india-food-warning-labels/) |
 | `label_reader/` | How the label reading test was run |
 
 ## How far can you trust it?
