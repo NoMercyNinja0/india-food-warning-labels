@@ -24,4 +24,4 @@ The 27,068 products sold in India, from the full data of 24 December 2026. One r
 
 ## `label_reader_results.csv.gz`
 
-One row for each of the 7,847 labels with an ingredient list in English. It shows how many ingredients Open Food Facts' software found, how many it could not read, and how many additives it found: before the two accepted fixes (`_before`), now (`_now`), and with a third fix that is ready to send (`_next`).
+One row for each of the 7,847 labels with an ingredient list in English. It shows how many ingredients Open Food Facts' software found, how many it could not read, and how many additives it found: before the two accepted fixes (`_before`), now (`_now`), and with a [third fix](https://github.com/openfoodfacts/openfoodfacts-server/pull/15992) that is waiting for review (`_next`).

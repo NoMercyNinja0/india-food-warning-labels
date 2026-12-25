@@ -4,7 +4,7 @@
 
 1. **Before**: that day's version (`aa78677`) without the lines added by [#15802](https://github.com/openfoodfacts/openfoodfacts-server/pull/15802) and [#15814](https://github.com/openfoodfacts/openfoodfacts-server/pull/15814)
 2. **Now**: that day's version
-3. **Next**: that day's version with the fix for additive numbers written without an E ([#6794](https://github.com/openfoodfacts/openfoodfacts-server/issues/6794))
+3. **Next**: that day's version with the fix for additive numbers written without an E ([#15992](https://github.com/openfoodfacts/openfoodfacts-server/pull/15992), waiting for review)
 
 `read_labels.pl` counts the ingredients the software finds and the ones it does not recognise. To run it, build the taxonomies in a copy of that repository, then use:
 
