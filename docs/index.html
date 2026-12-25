@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India food warning labels</title>
+<meta name="claude:search" content="An interactive data page about packaged food sold in India. It shows a shelf of 100 packs with red hexagon warnings for high fat, high sugar and high salt, and sliders that move the limits. Below are results by food type, short findings on palm oil, biscuits and ultra-processed food, and a search box to check one product.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --ground:light-dark(#ffc93c,#2a1f08);--paper:light-dark(#ffffff,#16120a);--ink:light-dark(#1f1a12,#f6efe0);--soft:light-dark(#5a4d33,#c4b79c);
+  --pack:light-dark(#ffffff,#ffc93c);--fold:light-dark(#f3e3b5,#d99f16);--shelf:light-dark(#a8780a,#8a6a1c);
+  --sign:#c8102e;--bar:light-dark(#c8102e,#ff5a68);--quiet:light-dark(#b9ae98,#6d6350);--track:light-dark(#f3ecdc,#2b2415);--line:light-dark(#e2d8c2,#3a3220);--field:light-dark(#ffffff,#16120a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.3vw,48px);font-weight:800}
+h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.15}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+small{font-size:14px;color:var(--soft)}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+.band>div{max-width:1200px;margin-inline:auto}
+.yellow{background:var(--ground)}
+.lead{color:var(--soft);margin-top:10px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* the shelf and its controls */
+.hero{display:grid;gap:24px clamp(28px,5vw,72px)}
+.count{display:flex;align-items:center;gap:14px}
+.count .big{font-size:84px;font-weight:800;line-height:.8;min-width:1.1em}
+.count span:last-child{font-size:19px;line-height:1.3;font-weight:500;max-width:17em}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.presets button{min-height:44px;padding:6px 18px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.limit{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:0 14px;align-items:center;margin-top:12px}
+.limit label{font-weight:700}
+.limit output{font-weight:500;text-align:end}
+.limit input{grid-column:2/4;width:100%;height:32px;margin:0;accent-color:var(--sign);cursor:pointer}
+.limit svg{grid-row:1/3;width:58px}
+.shelves{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));row-gap:7px}
+.shelves svg{display:block;width:100%;border-bottom:4px solid var(--shelf);padding:0 8%}
+.shelves use.hex{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .15s,transform .2s}
+.shelves use.on{opacity:1;transform:none}
+.key{margin-top:12px}
+@media(min-width:560px) and (max-width:899px){.shelves{grid-template-columns:repeat(20,minmax(0,1fr))}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1.35fr}.intro{align-self:end}.shop{grid-area:1/2/3/3;align-self:center}}
+.sign text{font:800 19px "Baloo 2",Mukta,sans-serif;fill:#fff;text-anchor:middle}
+
+/* food types */
+.foods{display:grid;gap:4px 56px;margin-top:26px}
+@media(min-width:820px){.foods{grid-template-rows:repeat(10,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+.food{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;padding:6px 0;border:0;background:none;text-align:start;cursor:pointer}
+.food b{font-weight:500}
+.food output{font-weight:700}
+.meter{grid-column:1/3;height:12px;background:var(--track);border-radius:0 4px 4px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:width .2s}
+.food small{grid-column:1/3}
+
+/* findings */
+.three{display:grid;gap:40px clamp(28px,4vw,56px);margin-top:30px}
+@media(min-width:900px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three p{margin-top:14px}
+.rows{margin-top:18px;display:grid;gap:9px}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:16px}
+.rows b{font-weight:700}
+.rows .meter{height:14px}
+.rows .quiet i{background:var(--quiet)}
+.rows .maybe i{opacity:.5}
+.rows+p{margin-top:14px}
+
+/* check a product */
+.search{display:block;width:100%;max-width:560px;min-height:52px;margin-top:20px;padding:8px 16px;border:2px solid var(--ink);border-radius:0;background:var(--field);font-size:18px}
+.found{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.found{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.found li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;background:var(--paper)}
+.found strong{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.found .signs{display:flex;gap:4px}
+.found .signs svg{width:54px}
+.found small{display:block}
+
+/* reading labels, method */
+.read{display:grid;gap:34px clamp(28px,5vw,72px);align-items:start}
+@media(min-width:900px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.read p+p{margin-top:14px}
+.read .rows{gap:16px;margin-top:6px}
+.read .rows div{font-size:17px}
+.read .rows .meter{height:22px}
+ul.plain{margin:18px 0 0;padding-inline-start:20px;max-width:70ch}
+ul.plain li{margin-top:8px}
+.edge{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pack" viewBox="0 0 44 62"><path fill="var(--pack)" d="M2 3l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3v56l-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3-4-3z"/><path fill="var(--fold)" d="M2 5h40v3H2zM2 54h40v3H2z"/></symbol>
+  <symbol id="hex" viewBox="0 0 22 19"><path fill="var(--sign)" d="M5.5 0h11L22 9.5 16.5 19h-11L0 9.5z"/></symbol>
+</svg>
+
+<header class="band yellow">
+  <div class="hero">
+    <div class="intro">
+      <h1>Three in four food packs sold in India would get a warning label</h1>
+      <p style="margin-top:14px">That is with the limits the UK uses today. India's Supreme Court wants separate High Fat, High Sugar and High Salt signs on packs. Nobody has decided yet how much counts as high. Move the limits and watch the shelf.</p>
+    </div>
+    <div class="shop">
+      <div class="shelves" id="shelves" role="img" aria-label="A shelf of 100 packs. Red signs show which would get a warning."></div>
+      <p class="key"><small>Sign at the top: high fat. Middle: high sugar. Bottom: high salt. Worked out from 3,216 products that volunteers scanned for Open Food Facts, so not every pack in every shop.</small></p>
+    </div>
+    <div>
+      <div class="count" aria-live="polite"><output class="big" id="total">74</output><span>of every 100 packs would get at least one warning</span></div>
+      <div class="presets" role="group" aria-label="Limits to use">
+        <button type="button" id="uk" aria-pressed="true">UK limits</button>
+        <button type="button" id="chile" aria-pressed="false">Chile's limits</button>
+      </div>
+      <div id="limits">
+        <div class="limit"><svg class="sign" viewBox="0 0 88 76" aria-hidden="true"><use href="#hex" width="88" height="76"/><text x="44" y="36">High</text><text x="44" y="56">fat</text></svg><label for="fat">Saturated fat</label><output for="fat" id="fat-text">over 5 g</output><input type="range" id="fat" min="1" max="20" step="0.5" value="5"></div>
+        <div class="limit"><svg class="sign" viewBox="0 0 88 76" aria-hidden="true"><use href="#hex" width="88" height="76"/><text x="44" y="36">High</text><text x="44" y="56">sugar</text></svg><label for="sugar">Sugar</label><output for="sugar" id="sugar-text">over 22.5 g</output><input type="range" id="sugar" min="2.5" max="60" step="0.5" value="22.5"></div>
+        <div class="limit"><svg class="sign" viewBox="0 0 88 76" aria-hidden="true"><use href="#hex" width="88" height="76"/><text x="44" y="36">High</text><text x="44" y="56">salt</text></svg><label for="salt">Salt</label><output for="salt" id="salt-text">over 1.5 g</output><input type="range" id="salt" min="0.1" max="5" step="0.1" value="1.5"></div>
+      </div>
+      <p style="margin-top:12px"><small id="note">Limits per 100 g. Drinks get half of each limit.</small></p>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div>
+    <h2>With UK limits, chocolate and biscuits rarely escape. Curd nearly always does</h2>
+    <p class="lead">Share of each food type with at least one warning, using the limits set above. Tap a food to see why.</p>
+    <div class="foods" id="foods"></div>
+  </div>
+</section>
+
+<section class="band edge">
+  <div>
+    <h2>Three things the data shows</h2>
+    <div class="three">
+      <div>
+        <h3>Fat is the most common warning, and palm oil is part of the reason</h3>
+        <div class="rows">
+          <div><span>Chips with palm oil</span><b>14.0 g</b><span class="meter"><i style="width:87.5%"></i></span></div>
+          <div><span>Chips with another oil</span><b>4.8 g</b><span class="meter quiet"><i style="width:30%"></i></span></div>
+          <div><span>Namkeen with palm oil</span><b>12.0 g</b><span class="meter"><i style="width:75%"></i></span></div>
+          <div><span>Namkeen with another oil</span><b>6.0 g</b><span class="meter quiet"><i style="width:37.5%"></i></span></div>
+        </div>
+        <p>Saturated fat in 100 g, middle pack of each group. The UK limit is 5 g. Across all foods, compared like for like, 79% of palm oil packs are high in saturated fat, against 49% with another oil.</p>
+      </div>
+      <div>
+        <h3>Healthy-sounding biscuits still get a warning</h3>
+        <div class="rows">
+          <div><span>High sugar, healthy-sounding</span><b>12%</b><span class="meter"><i style="width:12%"></i></span></div>
+          <div><span>High sugar, other biscuits</span><b>67%</b><span class="meter quiet"><i style="width:67%"></i></span></div>
+          <div><span>Any warning, healthy-sounding</span><b>92%</b><span class="meter"><i style="width:92%"></i></span></div>
+          <div><span>Any warning, other biscuits</span><b>97%</b><span class="meter quiet"><i style="width:97%"></i></span></div>
+        </div>
+        <p>Digestive, oats, multigrain, ragi and Marie biscuits do have less sugar. But 89% of them are high in saturated fat, so the sign would be there anyway.</p>
+      </div>
+      <div>
+        <h3>One in five ultra-processed packs would show no warning</h3>
+        <div class="rows">
+          <div><span>Ultra-processed, with a warning</span><b>79%</b><span class="meter"><i style="width:79%"></i></span></div>
+          <div><span>Ultra-processed, no warning</span><b>21%</b><span class="meter quiet"><i style="width:21%"></i></span></div>
+        </div>
+        <p>These are mostly packaged bread, breakfast cereals and soft drinks. A fat, sugar and salt sign does not tell you how processed a food is.</p>
+      </div>
+    </div>
+    <p style="margin-top:26px"><small>These three use the UK limits.</small></p>
+  </div>
+</section>
+
+<section class="band yellow">
+  <div>
+    <h2><label for="find">Check a product</label></h2>
+    <p style="margin-top:10px">Type a name or a brand. The signs follow the limits set at the top.</p>
+    <input class="search" id="find" type="search" value="digestive" autocomplete="off" spellcheck="false">
+    <ul class="found" id="found"></ul>
+    <p style="margin-top:16px"><small id="found-note">Volunteers typed these numbers in, so some may be wrong or old. Trust the pack in your hand.</small></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="read">
+    <div>
+      <h2>Teaching the software to read Indian labels</h2>
+      <p style="margin-top:14px">Open Food Facts reads ingredient lists by computer. It did not know many words on Indian packs, such as chana dal, vanaspati or "contains permitted natural colour".</p>
+      <p>Venu sent in two fixes, for <a href="https://github.com/openfoodfacts/openfoodfacts-server/pull/15802">Indian ingredient names</a> and for <a href="https://github.com/openfoodfacts/openfoodfacts-server/pull/15814">flavour and colour phrases</a>. Both were accepted in December 2026. Tested on 7,847 Indian labels, 1,282 are now read better and none is read worse.</p>
+      <p>A third fix is ready to send. It reads additive numbers that Indian packs write without an E.</p>
+    </div>
+    <div>
+      <h3>Ingredients the software could not read</h3>
+      <div class="rows" style="margin-top:16px">
+        <div><span>Before the fixes</span><b>29,397</b><span class="meter quiet"><i style="width:100%"></i></span></div>
+        <div><span>Now, with two fixes</span><b>27,773</b><span class="meter"><i style="width:94.5%"></i></span></div>
+        <div><span>If the third is accepted too</span><b>25,449</b><span class="meter maybe"><i style="width:86.6%"></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band edge">
+  <div class="read">
+    <div>
+      <h2>How it was worked out</h2>
+      <div class="rows" style="margin-top:20px;gap:12px">
+        <div><span>Products sold in India on Open Food Facts</span><b>27,068</b><span class="meter quiet"><i style="width:100%"></i></span></div>
+        <div><span>With all their nutrition numbers</span><b>8,940</b><span class="meter quiet"><i style="width:33%"></i></span></div>
+        <div><span>After removing impossible numbers and repeats</span><b>8,141</b><span class="meter quiet"><i style="width:30.1%"></i></span></div>
+        <div><span>In food types a warning is meant for</span><b>3,216</b><span class="meter quiet"><i style="width:11.9%"></i></span></div>
+      </div>
+      <p>Plain ingredients like oil, ghee, sugar, flour and spices are left out, along with milk, tea, coffee and powders.</p>
+    </div>
+    <div>
+      <h2>What it cannot tell you</h2>
+      <ul class="plain">
+        <li>Volunteers choose what to scan. Counted six other ways, the UK answer stays between 62 and 80 packs in 100.</li>
+        <li>India's real limits, and its list of exempt foods, are not decided.</li>
+        <li>Chile's law skips foods with nothing added, such as plain paneer. Here they are counted.</li>
+        <li>High fat means saturated fat, and sugar means total sugar, as the Supreme Court asked.</li>
+        <li>This is a data project, not health advice.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band yellow">
+  <div>
+    <p>Made by Venu Anand A with the help of Claude, an AI by Anthropic. December 2026.</p>
+    <p style="margin-top:10px">Data: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Court ruling: <a href="https://theprint.in/health/sc-settles-food-label-debate-separate-warnings-for-high-fat-sugar-salt-4-month-deadline-for-fssai/3109975/">ThePrint, 26 November 2026</a>. Limits: <a href="https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/">NHS</a> and <a href="https://www.food.gov.uk/sites/default/files/media/document/fop-guidance_0.pdf">UK label guide</a>, <a href="https://www.trade.gov/country-commercial-guides/chile-labeling-marking-requirements">Chile's label law</a>.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Limits per 100 g of food and 100 ml of drink. The UK warns above the limit, Chile at the limit or above.
+  const PRESETS = {
+    uk: {food: {fat: 5, sugar: 22.5, salt: 1.5}, drink: {fat: 2.5, sugar: 11.25, salt: 0.75}, at: false, note: 'Limits per 100 g. Drinks get half of each limit.'},
+    chile: {food: {fat: 4, sugar: 10, salt: 1}, drink: {fat: 3, sugar: 5, salt: 0.25}, at: true, note: 'Limits per 100 g. For drinks Chile uses 3 g of saturated fat, 5 g of sugar and 0.25 g of salt.'},
+  };
+  const NUTRIENTS = ['fat', 'sugar', 'salt'];
+  const DRINKS = ['Soft & energy drinks', 'Fruit juices & drinks', 'Flavoured milk & lassi'];
+  const SIGN_AT = {fat: 9, sugar: 24, salt: 39};
+  const get = id => document.getElementById(id);
+  const make = (tag, text) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; return el; };
+  let products = [], types = [], preset = 'uk', limits = PRESETS.uk;
+
+  const warnings = p => {
+    const own = DRINKS.includes(p.type) ? limits.drink : limits.food;
+    return NUTRIENTS.filter(n => limits.at ? p[n] >= own[n] : p[n] > own[n]);
+  };
+  const percent = share => { const v = share * 100; return v > 99 && v < 100 ? 'over 99%' : v > 0 && v < 1 ? 'under 1%' : Math.round(v) + '%'; };
+
+  // 100 packs in the same proportions as the products (largest remainders fill the last places)
+  function shareOut(counts, total) {
+    const parts = counts.map(([key, n]) => ({key, whole: Math.floor(100 * n / total), rest: (100 * n / total) % 1}));
+    let left = 100 - parts.reduce((sum, p) => sum + p.whole, 0);
+    for (const p of [...parts].sort((a, b) => b.rest - a.rest)) if (left-- > 0) p.whole++;
+    return parts.flatMap(p => Array(p.whole).fill(p.key));
+  }
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const use = (href, attrs) => { const u = document.createElementNS(NS, 'use'); u.setAttribute('href', href); for (const k in attrs) u.setAttribute(k, attrs[k]); return u; };
+  const shelf = Array.from({length: 100}, () => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 44 62');
+    svg.append(use('#pack', {width: 44, height: 62}));
+    const signs = {};
+    for (const n of NUTRIENTS) svg.append(signs[n] = use('#hex', {class: 'hex', x: 13.5, y: SIGN_AT[n], width: 17, height: 14.7}));
+    get('shelves').append(svg);
+    return signs;
+  });
+
+  function sign(nutrient) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 88 76'); svg.setAttribute('class', 'sign'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'High ' + nutrient);
+    svg.append(use('#hex', {width: 88, height: 76}));
+    for (const [y, word] of [[36, 'High'], [56, nutrient]]) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 44); t.setAttribute('y', y); t.textContent = word; svg.append(t); }
+    return svg;
+  }
+
+  function draw() {
+    for (const n of NUTRIENTS) {
+      get(n).value = limits.food[n];
+      get(n + '-text').textContent = limits.at ? `${limits.food[n]} g or more` : `over ${limits.food[n]} g`;
+    }
+    for (const name in PRESETS) get(name).setAttribute('aria-pressed', name === preset);
+    get('note').textContent = limits.note;
+    if (!products.length) return;
+
+    const combos = new Map(['fat,sugar,salt', 'fat,sugar', 'fat,salt', 'sugar,salt', 'fat', 'sugar', 'salt', ''].map(k => [k, 0]));
+    for (const t of types) { t.any = 0; for (const n of NUTRIENTS) t[n] = 0; }
+    const byName = new Map(types.map(t => [t.name, t]));
+    for (const p of products) {
+      p.warnings = warnings(p);
+      const key = p.warnings.join(), t = byName.get(p.type);
+      combos.set(key, combos.get(key) + 1);
+      if (key) t.any++;
+      for (const n of p.warnings) t[n]++;
+    }
+    shareOut([...combos], products.length).forEach((key, i) => { for (const n of NUTRIENTS) shelf[i][n].classList.toggle('on', key.split(',').includes(n)); });
+    const warned = products.length - combos.get('');
+    get('total').textContent = Math.round(100 * warned / products.length);
+    for (const t of types) {
+      t.output.textContent = percent(t.any / t.size);
+      t.fill.style.width = 100 * t.any / t.size + '%';
+      t.why.textContent = `${t.size} products. High fat ${percent(t.fat / t.size)}, high sugar ${percent(t.sugar / t.size)}, high salt ${percent(t.salt / t.size)}`;
+    }
+    search();
+  }
+
+  function search() {
+    const words = get('find').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = words.length ? products.filter(p => p.name && words.every(w => p.text.includes(w))) : [];
+    get('found').replaceChildren(...hits.slice(0, 8).map(p => {
+      const li = make('li'), about = make('div'), signs = make('div'), link = make('a', 'See the pack');
+      link.href = 'https://world.openfoodfacts.org/product/' + encodeURIComponent(p.code);
+      const numbers = make('small', `Per 100 g: saturated fat ${+p.fat.toFixed(1)} g, sugar ${+p.sugar.toFixed(1)} g, salt ${+p.salt.toFixed(2)} g. `);
+      numbers.append(link);
+      about.append(make('strong', p.name), make('small', p.brand ? `${p.brand}, ${p.type.toLowerCase()}` : p.type), numbers);
+      signs.className = 'signs';
+      signs.append(...(p.warnings.length ? p.warnings.map(sign) : [make('small', 'No warning')]));
+      li.append(about, signs);
+      return li;
+    }));
+    get('found-note').textContent = (words.length && !hits.length ? 'Nothing found. Try one word, such as a brand. ' : hits.length > 8 ? `Showing the 8 most scanned of ${hits.length}. ` : '')
+      + 'Volunteers typed these numbers in, so some may be wrong or old. Trust the pack in your hand.';
+  }
+
+  function choose(name) { preset = name; limits = PRESETS[name]; draw(); }
+  for (const name in PRESETS) get(name).addEventListener('click', () => choose(name));
+  for (const n of NUTRIENTS) get(n).addEventListener('input', () => {
+    const food = {...limits.food, [n]: +get(n).value};
+    const drink = Object.fromEntries(NUTRIENTS.map(k => [k, food[k] / 2]));
+    preset = 'own';
+    limits = {food, drink, at: false, note: 'Your own limits, per 100 g. Drinks get half of each limit.'};
+    draw();
+  });
+  get('find').addEventListener('input', search);
+
+  function start(kept) {  // keeps what the reader set when a new version of the page loads
+    if (kept.find !== undefined) get('find').value = kept.find;
+    if (PRESETS[kept.preset]) { preset = kept.preset; limits = PRESETS[preset]; } else if (kept.limits) { preset = 'own'; limits = kept.limits; }
+    draw();
+    fetch('products.json').then(r => r.json()).then(rows => {
+      products = rows.map(([code, name, brand, type, fat, sugar, salt]) => ({code, name, brand, type, fat, sugar, salt, text: (name + ' ' + brand).toLowerCase()}));
+      const sizes = new Map();
+      for (const p of products) sizes.set(p.type, (sizes.get(p.type) || 0) + 1);
+      limits = PRESETS.uk;  // the order of the food types stays the same while the limits move
+      const share = name => { const all = products.filter(p => p.type === name); return all.filter(p => warnings(p).length).length / all.length; };
+      types = [...sizes].map(([name, size]) => ({name, size, order: share(name)})).sort((a, b) => b.order - a.order);
+      limits = PRESETS[preset] || kept.limits;
+      for (const t of types) {
+        const row = make('button'), meter = make('span');
+        row.type = 'button'; row.className = 'food'; meter.className = 'meter'; row.setAttribute('aria-expanded', 'false');
+        t.output = make('output'); t.fill = make('i'); t.why = make('small'); t.why.hidden = true;
+        meter.append(t.fill);
+        row.append(make('b', t.name), t.output, meter, t.why);
+        row.addEventListener('click', () => { t.why.hidden = !t.why.hidden; row.setAttribute('aria-expanded', String(!t.why.hidden)); });
+        get('foods').append(row);
+      }
+      draw();
+    }).catch(() => { get('found-note').textContent = 'The product list did not load. Reload the page to try again.'; });
+  }
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({preset, limits, find: get('find').value}));
+  hot?.ready ? hot.ready(kept => start(kept || {})) : start(hot?.data || {});
+}
+</script>
+</body>
+</html>
